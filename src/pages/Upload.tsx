@@ -117,19 +117,15 @@ export function UploadPage() {
       });
 
       const data = JSON.parse(response.text || "{}");
-
-      // Save to backend
-      const res = await fetch('/api/invoices', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fileName: file.name, data }),
-      });
       
-      if (!res.ok) {
-        throw new Error('Falha ao salvar a nota fiscal no servidor');
-      }
+      const savedInvoice = {
+        id: Math.random().toString(36).substring(7),
+        fileName: file.name,
+        uploadDate: new Date().toISOString(),
+        status: 'Analisado',
+        data
+      };
       
-      const savedInvoice = await res.json();
       return { success: true, data: savedInvoice };
     } catch (err: any) {
       console.error(`Analysis Error for ${file.name}:`, err);
